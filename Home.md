@@ -1,5 +1,3 @@
-Welcome to the Linux-Security-benchmarks wiki!
-
 This site provides automated compliance scripts using openscap assessment tool and an automated xccdf datastream to comply with CIS benchmark for Redhat Enterprise Linux 7 (RHEL 7)
 
 **Modified XCCDF Datastream** <br>
@@ -8,7 +6,7 @@ Redhat provides a default datastream "ssg-rhel7-ds.xml" as part of scap-security
 **What's wrong with RHEL 7 security Guide supplied by Redhat** <br>
 - Targeted profile for CIS benchmark is not included
 - Evaluation/assessment works as expected. 
-- Remediation module has multiple bugs i.e automated fix/remediation 
+- Remediation module has multiple bugs i.e missing automated fix/remediation that can result in
    - Failure to comply with Audits
    - Manual remediation (Prone to failures in Internet scale environments)
 
