@@ -1,11 +1,25 @@
 Welcome to the Linux-Security-benchmarks wiki!
 
-This wiki provides automation scripts using openscap assessment tool and a modified Redhat security guide provided by Redhat to comply with CIS benchmark
+This site provides automated compliance scripts using openscap assessment tool and an automated xccdf datastream to comply with CIS benchmark for Redhat Enterprise Linux 7 (RHEL 7)
 
-Benefits
-Automation library for CIS benchmarks that is compatible with SCAP (Security Content Automation Protocol)
-- Modified Redhat Security Guide (ssg-rhel7-cis-ds.xml) based datastream
-- Tailored CIS profile and checklist(CISprofile-tailor.xml)
+**Modified XCCDF Datastream** <br>
+Redhat provides a default datastream "ssg-rhel7-ds.xml" as part of scap-security-guide package. The XCCDF standard provides a vendor neutral way to compose a checklist for assessing computer systems. While the XCCDF specification focuses mainly on the scan, there is also an automated remediation method which defines how to bring the system into compliant state. 
+
+**What's wrong with RHEL 7 security Guide supplied by Redhat** <br>
+- Targeted profile for CIS benchmark is not included
+- Evaluation/assessment works as expected. 
+- Remediation module has multiple bugs i.e automated fix/remediation 
+   - Failure to comply with Audits
+   - Manual remediation (Prone to failures in Internet scale environments)
+
+**Benefits**<br>
+- A custom profile tailored to CIS benchmarks
+- Automated remediation of Assessment
+- 100% portable across systems (physical/virtual)
+
+**What is Included as part of the distribution**<br>
+- Modified Redhat Security Guide (**ssg-rhel7-cis-ds.xml**) based datastream
+- Tailored CIS profile and checklist(**CISprofile-tailor.xml**)
 - Profile: xccdf_org.cissecurity_profile_server
 
 `[root@redhat-el7 ~]# oscap info /root/CISprofile-tailor.xml`
@@ -18,9 +32,9 @@ Automation library for CIS benchmarks that is compatible with SCAP (Security Con
 
 `Profiles:`
 
-`	Title: CIS Security Benchmark Profile for Red Hat Enterprise Linux 7 `
+**`	Title: CIS Security Benchmark Profile for Red Hat Enterprise Linux 7 `**
 
-`		Id: xccdf_org.cissecurity_profile_server`
+**`		Id: xccdf_org.cissecurity_profile_server`**
 
 **SCAP (Security Content Automation Protocol)**
 
@@ -47,9 +61,20 @@ The CIS Benchmarks are distributed free of charge in PDF format to propagate the
 
 `yum install openscap-utils`
 
-4. Download the XCCDF data stream file and and tailored CIS profile (from this github page) and store them in /root
-**XCCDF Data Stream file** - 
-** Tailored - CIS profile** - 
-**Usage**
+4. Download the XCCDF data stream file and and tailored CIS profile (from this github page) and store them in /root <br>
+**XCCDF Data Stream file** - ssg-rhel7-cis-ds.xml<br>
+**Tailored - CIS profile** - CISprofile-tailor.xml<br>
 
-` oscap xccdf eval --profile xccdf_org.cissecurity_profile_server --report /root/report.html --tailoring-file /root/CISprofile-tailor.xml /root/`
+**Usage**<br>
+
+**Assessment** <br>
+
+Command to perform as assessment and to generate a HTML report
+
+` oscap xccdf eval --profile xccdf_org.cissecurity_profile_server --report /root/report.html --tailoring-file /root/CISprofile-tailor.xml /root/ssg-rhel7-cis-ds.xml`
+
+**Remediation** <br>
+
+Command performs an assessment and then remediates the failures based on the results of the assessment
+
+` oscap xccdf eval --remediate --profile xccdf_org.cissecurity_profile_server --report /root/report.html --tailoring-file /root/CISprofile-tailor.xml /root/ssg-rhel7-cis-ds.xml`
